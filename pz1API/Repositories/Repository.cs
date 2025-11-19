@@ -16,21 +16,33 @@ namespace pz1API.Repositories
             _dbSet = context.Set<T>();
         }
 
-        public virtual async Task<T> GetByIdAsync(int id)
+        /// <summary>
+        /// Получить сущность по идентификатору
+        /// </summary>
+        public virtual async Task<T?> GetByIdAsync(int id)
         {
             return await _dbSet.FindAsync(id);
         }
 
+        /// <summary>
+        /// Получить все сущности
+        /// </summary>
         public virtual async Task<IEnumerable<T>> GetAllAsync()
         {
             return await _dbSet.ToListAsync();
         }
 
+        /// <summary>
+        /// Найти сущности по условию
+        /// </summary>
         public virtual async Task<IEnumerable<T>> FindAsync(Expression<Func<T, bool>> predicate)
         {
             return await _dbSet.Where(predicate).ToListAsync();
         }
 
+        /// <summary>
+        /// Добавить новую сущность
+        /// </summary>
         public virtual async Task<T> AddAsync(T entity)
         {
             await _dbSet.AddAsync(entity);
@@ -38,6 +50,9 @@ namespace pz1API.Repositories
             return entity;
         }
 
+        /// <summary>
+        /// Обновить существующую сущность
+        /// </summary>
         public virtual async Task<T> UpdateAsync(T entity)
         {
             _dbSet.Update(entity);
@@ -45,6 +60,9 @@ namespace pz1API.Repositories
             return entity;
         }
 
+        /// <summary>
+        /// Удалить сущность по идентификатору
+        /// </summary>
         public virtual async Task<bool> DeleteAsync(int id)
         {
             var entity = await GetByIdAsync(id);
@@ -55,6 +73,9 @@ namespace pz1API.Repositories
             return true;
         }
 
+        /// <summary>
+        /// Проверить существование сущности по идентификатору
+        /// </summary>
         public virtual async Task<bool> ExistsAsync(int id)
         {
             var entity = await GetByIdAsync(id);
